@@ -1,5 +1,7 @@
 # RC1 实验记录
 
+[English](RESULTS.en.md)
+
 模拟最小回归使用 open_pdks c6d73a35f524070e85faff4a6a9eef49553ebc2b 的 GF180MCU-D。TCAS-I-2022-599 的 iter_14_final_real_pdk 标称工作点得到 6.74312 nA 和 500.383 mV。JSSC-2026-3181 的 p5_p10mW_3v3 得到 27,827 个样点，300 µs 时输出 3.30005069 V。只检查所列指标、瞬态样点数和有限性，未回放其他角、全部波形或版图。
 
 数字使用 ORFS 自带 gcd。六组 Python math.gcd 参考向量经 Icarus 与 cocotb 比对。检查非空 GDS、DEF、SPEF、门级网表及 KLayout 读取的顶层。openic-test 返回 PASS 只代表这些检查通过。

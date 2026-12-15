@@ -21,6 +21,8 @@
   <a href="RESULTS.md"><strong>实测结果 →</strong></a>
 </p>
 
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
+
 ## 选择镜像
 
 | 镜像 | 适合做什么 | 内置示例 |

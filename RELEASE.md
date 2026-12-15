@@ -14,3 +14,15 @@ The Dockerfiles verify SHA-256 before extracting downloads. When updating a depe
 - [Magic](https://github.com/RTimothyEdwards/magic/commit/2d29aa6a8c54efd5b146f0a47826a9c10341e43c)
 - [GF180MCU-D via Volare](https://github.com/chipfoundry/volare/releases/tag/gf180mcu-c6d73a35f524070e85faff4a6a9eef49553ebc2b)
 - [SBY](https://github.com/YosysHQ/sby/commit/b21f778333efc1e7c33fe22b56d43f87e4f759d4)
+
+## License review before publishing
+
+This checklist does not grant a license. Record the decision and evidence for each release.
+
+| Scope | Evidence to collect |
+| --- | --- |
+| Original Dockerfiles, scripts and documentation | Confirm ownership and choose a root license. State which files it covers and identify exceptions. |
+| Three inputs in analog/cases | Record authorship and redistribution permission for the two netlists and the included subcircuit. Replace any input with unclear rights before publication and review Git history. |
+| PDKs and cell libraries | Keep required notices for each library, model, rule deck and example. Check the platforms inherited from ORFS individually. |
+| System packages and EDA binaries | Capture versions with scripts/inventory.py. Preserve package notices and arrange access to complete corresponding source where required. For example, the tested Ubuntu KLayout package lists GPL-2+ in /usr/share/doc/klayout/copyright. |
+| Source and image releases | Check the actual artifacts against the inventory. Verify source access and notices before enabling registry pushes. |

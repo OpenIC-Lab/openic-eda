@@ -1,5 +1,7 @@
 # OpenIC EDA 使用指南
 
+[English](GUIDE.en.md)
+
 [返回首页](README.md)
 
 当前镜像尚未发布到 Docker Hub。首次使用请先[从源码构建](#从源码构建)，或[导入离线包](#从离线包安装)。
