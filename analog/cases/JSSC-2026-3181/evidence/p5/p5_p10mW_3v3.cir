@@ -1,0 +1,89 @@
+.include "/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice"
+.lib "/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice" typical
+.temp 27
+* P5 power stage: full-bridge single-inductor buck-boost, hysteretic control
+.model dpv d(is=7.800000e-12 n=3.300000)
+Iph 0 a DC 7.005089796e-03
+D1 a 0 dpv
+Rsh a 0 2.000000e+06
+Rs a pv 0.2
+Ccin pv cinn 2.2u
+Rcin cinn 0 10.0m
+Vsns lx lxs DC 0
+L1 lxs lys 1.0u
+Rind lys ly 20.0m
+Xs1 lx g1 pv pv pfet_03v3 w=100u l=0.28u m=5500
+Xs2 lx g2 0 0 nfet_03v3 w=100u l=0.28u m=1220
+Xs3 ly g3 0 0 nfet_03v3 w=100u l=0.28u m=970
+Xs4 ly g4 vout vout pfet_03v3 w=100u l=0.28u m=3400
+Rbl_lx lx 0 100meg
+Rbl_ly ly 0 100meg
+Cout vout coutn 10.0u
+Rcout coutn 0 10.0m
+Vbat vb 0 DC 3.3
+Rbat vb vout 20m
+Bvdiv vdiv 0 V = v(pv)/3
+Bset set_ton 0 V = (v(vdiv) > 0.529510) ? 1 : 0
+Breset reset_ton 0 V = (v(vdiv) < 0.476176) ? 1 : 0
+VddL vddl 0 DC 1.0
+.subckt nor2 a b y vdd gnd
+Xp1 mid a vdd vdd pfet_03v3 w=20u l=0.5u
+Xp2 y b mid vdd pfet_03v3 w=20u l=0.5u
+Xn1 y a gnd gnd nfet_03v3 w=20u l=0.5u
+Xn2 y b gnd gnd nfet_03v3 w=20u l=0.5u
+.ends nor2
+Xl1 reset_ton qtonb qton vddl 0 nor2
+Xl2 set_ton qton qtonb vddl 0 nor2
+Cl1 qton 0 10f
+Cl2 qtonb 0 10f
+* dead time = 30.0 ns
+Btq qt_line 0 V = (v(qton)>0.5) ? 1 : 0
+Tdel qt_line 0 qton_d 0 Z0=50 TD=30.0n
+Rtd qton_d 0 50
+Btb qtb_line 0 V = (v(qton)<0.5) ? 1 : 0
+Tdelb qtb_line 0 qtonb_d 0 Z0=50 TD=30.0n
+Rtdb qtonb_d 0 50
+B_en13 en13 0 V = ((v(qton)>0.5) && (v(qton_d)>0.5)) ? 1 : 0
+Bzcd zcd_ok 0 V = (i(Vsns) > 0.03) ? 1 : 0
+B_en24 en24 0 V = ((v(qton)<0.5) && (v(qtonb_d)>0.5) && (v(zcd_ok)>0.5)) ? 1 : 0
+B_in1 in1r 0 V = (v(en13)>0.5) ? v(pv) : 0
+B_in2 in2r 0 V = (v(en24)>0.5) ? v(pv) : 0
+B_in3 in3r 0 V = (v(en13)>0.5) ? v(vout) : 0
+B_in4 in4r 0 V = (v(en24)>0.5) ? v(vout) : 0
+.subckt drv_p in out vdd gnd
+Xp0 n0 in vdd vdd pfet_03v3 w=40u l=0.28u m=1
+Xn0 n0 in gnd gnd nfet_03v3 w=20u l=0.28u m=1
+Xp1 n1 n0 vdd vdd pfet_03v3 w=100u l=0.28u m=2
+Xn1 n1 n0 gnd gnd nfet_03v3 w=80u l=0.28u m=1
+Xp2 n2 n1 vdd vdd pfet_03v3 w=100u l=0.28u m=6
+Xn2 n2 n1 gnd gnd nfet_03v3 w=100u l=0.28u m=3
+Xp3 n3 n2 vdd vdd pfet_03v3 w=100u l=0.28u m=25
+Xn3 n3 n2 gnd gnd nfet_03v3 w=100u l=0.28u m=10
+Xp4 out n3 vdd vdd pfet_03v3 w=100u l=0.28u m=60
+Xn4 out n3 gnd gnd nfet_03v3 w=100u l=0.28u m=20
+.ends drv_p
+
+.subckt drv_n in out vdd gnd
+Xp0 n0 in vdd vdd pfet_03v3 w=40u l=0.28u m=1
+Xn0 n0 in gnd gnd nfet_03v3 w=20u l=0.28u m=1
+Xp1 n1 n0 vdd vdd pfet_03v3 w=100u l=0.28u m=2
+Xn1 n1 n0 gnd gnd nfet_03v3 w=100u l=0.28u m=1
+Xp2 n2 n1 vdd vdd pfet_03v3 w=100u l=0.28u m=15
+Xn2 n2 n1 gnd gnd nfet_03v3 w=100u l=0.28u m=6
+Xp3 out n2 vdd vdd pfet_03v3 w=100u l=0.28u m=60
+Xn3 out n2 gnd gnd nfet_03v3 w=100u l=0.28u m=20
+.ends drv_n
+
+Xd1 in1r g1 pv 0 drv_p
+Xd2 in2r g2 pv 0 drv_n
+Xd3 in3r g3 vout 0 drv_n
+Xd4 in4r g4 vout 0 drv_p
+.ic v(pv)=1.50853 v(qton)=0 v(qtonb)=1 v(qton_d)=0 v(qtonb_d)=1
+.control
+set wr_singlescale
+set wr_vecnames
+tran 20n 300u 0 20n
+wrdata /designs/JSSC-2026-3181/evidence/p5/p5_p10mW_3v3.txt v(pv) v(a) v(vout) v(lx) v(ly) i(Vsns) i(Vbat) v(qton) v(qtonb) v(en13) v(en24) v(g1) v(g2) v(g3) v(g4) v(zcd_ok) v(vdiv) v(set_ton) v(reset_ton)
+quit
+.endc
+.end

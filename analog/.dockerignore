@@ -1,0 +1,9 @@
+*
+!Dockerfile
+!smoke.py
+!spiceinit
+!pdks/
+!pdks/**
+!cases/
+!cases/**
+!magic.tar.gz

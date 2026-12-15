@@ -1,0 +1,16 @@
+#!/bin/bash
+set -euo pipefail
+p=${1:-nangate45}
+case "$p" in nangate45|asap7|sky130hd) ;; *) exit 2;; esac
+out=$(mktemp -d "/work/$p.XXXXXX")
+echo "$out"
+cd "$out"
+export PYTHONPATH=/opt/openic
+python3 /opt/openic/check_gcd.py
+sed '/^ *\/\/ *verilator-/d' "$FLOW_HOME/designs/src/gcd/gcd.v" > gcd.v
+verilator --lint-only -Wno-fatal --top-module gcd gcd.v
+make -C "$FLOW_HOME" DESIGN_CONFIG="./designs/$p/gcd/config.mk" NUM_CORES="${NUM_CORES:-4}" WORK_HOME="$out" 2>&1 | tee flow.log
+cd "results/$p/gcd/base"
+for ext in gds def spef v; do test -s "6_final.$ext"; done
+python3 -c 'import klayout.db as k; x=k.Layout(); x.read("6_final.gds"); assert x.top_cell().name=="gcd" and not x.top_cell().bbox().empty()'
+echo "PASS $p $PWD"

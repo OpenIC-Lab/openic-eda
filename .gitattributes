@@ -1,0 +1,4 @@
+* -text
+digital/smoke text eol=lf
+*.md text eol=lf
+relaxed.sh text eol=lf

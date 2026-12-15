@@ -1,0 +1,7 @@
+runs/
+compose.local.yaml
+*.tar
+*.log
+__pycache__/
+.env
+analog/Dockerfile.local

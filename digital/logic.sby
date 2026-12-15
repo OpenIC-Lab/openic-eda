@@ -1,0 +1,12 @@
+[options]
+mode prove
+depth 2
+[engines]
+smtbmc z3
+[script]
+read -formal property.v
+prep -top property_test
+[file property.v]
+module property_test(input [7:0] a,b);
+always @* assert((a ^ b) == ((a | b) & ~(a & b)));
+endmodule

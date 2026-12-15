@@ -1,0 +1,13 @@
+services:
+  analog:
+    image: openiclab/analog:0.1.0-rc1
+    network_mode: none
+    volumes:
+      - ./runs/analog:/work
+  digital:
+    image: openiclab/digital:0.1.0-rc1
+    network_mode: none
+    environment:
+      NUM_CORES: "4"
+    volumes:
+      - ./runs/digital:/work
