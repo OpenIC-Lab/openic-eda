@@ -61,8 +61,8 @@ python scripts/inventory.py ../openic-dist/inventory
 ## 覆盖范围
 
 - 模拟包含 ngspice 42、NumPy、KLayout、Magic、Xschem 和 GF180MCU-D 的 ngspice、器件、Magic、KLayout、Xschem、Netgen 配置子集。未包含 Netgen 可执行程序、完整标准单元库或全部 PDK 视图。
-- 数字继承 ORFS 镜像中全部平台目录。asap7、nangate45 和 sky130hd 做过 GCD 实测。gf180、gt2n、ihp-sg13g2、sky130hs 未实测。sky130io、sky130ram、common 为配套资源。ORFS 工艺文件按物理实现用途提供。
-- 数字侧包含 Yosys/ABC、OpenROAD、内置 STA/RC 提取、KLayout Python、Icarus、cocotb、pytest、Verilator、SBY、Z3 和上游 Kepler。仿真使用 Icarus，Verilator 只做 lint，过滤了临时 RTL 副本中的旧 verilator- 注释。SBY 只验证一个组合逻辑恒等式。未集成独立 EQY、完整 UVM、GPU 训练或体系结构仿真环境。
+- 数字继承 ORFS 镜像中全部平台目录。7 个平台均已完成 GCD 实测，复测命令见 [RESULTS.md](RESULTS.md)。sky130io、sky130ram、common 为配套资源。ORFS 工艺文件按物理实现用途提供。
+- 数字侧包含 Yosys/ABC、OpenROAD、内置 STA/RC 提取、KLayout Python、Icarus、cocotb、pytest、Verilator、SBY、Z3 和上游 Kepler。仿真使用 Icarus，Verilator 在 GCD 流程只做 lint，额外测试编译运行异或门模型，过滤了临时 RTL 副本中的旧 verilator- 注释。SBY 只验证一个组合逻辑恒等式。未集成独立 EQY、完整 UVM、GPU 训练或体系结构仿真环境。
 - 见 RESULTS.md 和 RELEASE.md。通过示例不代表论文全流程复现、完整 DRC/LVS 或商业签核。
 
 ## 持续集成

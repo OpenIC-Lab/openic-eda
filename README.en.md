@@ -27,20 +27,19 @@ Use **Analog** for schematics, transistor-level simulation and layout editing. U
 
 ## Process platforms and test coverage
 
-| Process / platform | Node | Analog | Digital |
-| --- | --- | --- | --- |
-| GF180MCU | 180 nm | ✅ **Tested** · GF180MCU-D subset, LDO operating point, power stage transient and Magic technology loading | Included, untested · `gf180` |
-| Nangate45 | 45 nm academic library | — | ✅ **Tested** · `nangate45` (default) |
-| ASAP7 | 7 nm predictive process | — | ✅ **Tested** · `asap7` |
-| SKY130 HD | 130 nm high-density library | — | ✅ **Tested** · `sky130hd` |
-| SKY130 HS | 130 nm high-speed library | — | Included, untested · `sky130hs` |
-| IHP SG13G2 | 130 nm BiCMOS | — | Included, untested · `ihp-sg13g2` |
-| GT2N | 2 nm GAAFET research platform | — | Included, untested · `gt2n` |
-| **GF 22FDX** | **22 nm FD-SOI** | Not included | Not included. Requires a licensed PDK, standard cells and flow integration |
+| Process | Node | Analog | Digital · GCD to GDS | DRC items / LVS |
+| --- | --- | --- | --- | --- |
+| GF180MCU | 180 nm | ✅ GF180MCU-D · 58 device tests and 2 circuit examples | ✅ `gf180` | N/A / N/A |
+| Nangate45 | 45 nm academic | — | ✅ `nangate45` (default) | 0 / N/A |
+| ASAP7 | 7 nm predictive | — | ✅ `asap7` | **44** / N/A |
+| SKY130 HD | 130 nm high density | — | ✅ `sky130hd` | 0 / Match |
+| SKY130 HS | 130 nm high speed | — | ✅ `sky130hs` | N/A / N/A |
+| IHP SG13G2 | 130 nm BiCMOS | — | ✅ `ihp-sg13g2` | **9** / Match |
+| GT2N | 2 nm GAAFET research | — | ✅ `gt2n` · estimated RC only | N/A / N/A |
 
-A dash means the image does not include the platform. Digital tests ran a greatest common divisor (GCD) circuit from RTL simulation to GDS. All three default clock settings produced setup violations. Setup and hold checks passed with relaxed clocks. [See the measurements](RESULTS.en.md)
+✅ marks a completed example. A dash means the platform is absent. DRC and LVS refer to the digital layout under default constraints. N/A means the platform has no configured ORFS deck for that check. All seven default runs had setup violations. All seven met setup and hold checks with relaxed clocks. [Measurements and rerun commands](RESULTS.en.md)
 
-Analog includes GF180MCU-D devices, simulation models and selected layout configuration files. Digital includes `sky130io`, `sky130ram` and `common` as supporting resources.
+Analog includes selected GF180MCU-D models and layout files. Digital includes `sky130io`, `sky130ram` and `common` as supporting resources.
 
 ## Tools by task
 
@@ -57,7 +56,7 @@ Analog includes GF180MCU-D devices, simulation models and selected layout config
 | Data analysis | NumPy | ✅ | ✅ | Analyze waveforms and compare measurements with reference values |
 | RTL compilation | Icarus Verilog | — | ✅ | Compile Verilog designs and testbenches with `iverilog` |
 | RTL simulation | vvp | — | ✅ | Run Icarus simulations and trace signal changes over time |
-| Lint and simulation | Verilator | — | ✅ | Check widths and syntax or generate a C++ simulation model. The example uses lint only |
+| Lint and simulation | Verilator | — | ✅ | Check widths and syntax or generate a C++ simulation model. GCD uses lint. The XOR test runs a compiled model |
 | Functional verification | cocotb | — | ✅ | Drive signals from Python and compare RTL outputs with a reference model |
 | Regression testing | pytest | — | ✅ | Run test suites and report failures |
 | Formal verification | SymbiYosys (SBY) | — | ✅ | Run proof tasks to check design assertions |

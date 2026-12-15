@@ -49,6 +49,6 @@ make -C "$FLOW_HOME" DESIGN_HOME=/work/designs \
   WORK_HOME=/work/my_run NUM_CORES=4
 ```
 
-The analog image carries a GF180MCU-D subset, including simulator models and layout technology files. GUI tools need an external display. The Netgen executable is not included. The digital image inherits ORFS platforms, with three covered by the [regression tests](RESULTS.en.md).
+The analog image carries a GF180MCU-D subset, including simulator models and layout technology files. GUI tools need an external display. The Netgen executable is not included. The digital image inherits ORFS platforms, with seven covered by the [extended tests](RESULTS.en.md).
 
 For reproducibility, save the image archives, inputs, constraints, core count and reports. Run `python scripts/inventory.py ../openic-dist/inventory` to record the local package and tool versions.

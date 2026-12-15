@@ -5,13 +5,19 @@ p=$1
 case "$p" in
   nangate45) t=1.0 ;;
   asap7) t=600 ;;
-  sky130hd) t=5.0 ;;
+  sky130hd|sky130hs|ihp-sg13g2) t=5.0 ;;
+  gf180) t=10.0 ;;
+  gt2n) t=500 ;;
   *) exit 2 ;;
 esac
 sdc="$FLOW_HOME/designs/$p/gcd/constraint.sdc"
 sed -i "s/^set clk_period .*/set clk_period $t/" "$sdc"
 echo "Relaxed GCD test $p, clk_period=$t in platform units"
-openic-test "$p" | tee /tmp/check.log
+if [[ -f "$(dirname "$0")/smoke" ]]; then
+  bash "$(dirname "$0")/smoke" "$p"
+else
+  openic-test "$p"
+fi | tee /tmp/check.log
 out=$(head -1 /tmp/check.log)
 cp "$sdc" "$out/relaxed.sdc"
 python3 - "$out/logs/$p/gcd/base/6_report.json" <<'PY'
