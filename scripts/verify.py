@@ -13,13 +13,13 @@ def digest(f):
 
 
 for kind in ("analog", "digital"):
-    path = Path(sys.argv[1]) / f"openic-{kind}-0.1.0-rc1.tar"
+    path = Path(sys.argv[1]) / f"openic-{kind}-0.1.0.tar"
     with path.open("rb") as f:
         if digest(f) != Path(str(path) + ".sha256").read_text().split()[0]:
             raise ValueError(path)
     with tarfile.open(path) as t:
         manifest = json.load(t.extractfile("manifest.json"))[0]
-        if f"openiclab/{kind}:0.1.0-rc1" not in manifest["RepoTags"]:
+        if f"openiclab/{kind}:0.1.0" not in manifest["RepoTags"]:
             raise ValueError(kind)
         for obj in [manifest["Config"], *manifest["Layers"]]:
             if digest(t.extractfile(obj)) != obj.split("/")[-1]:

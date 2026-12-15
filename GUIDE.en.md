@@ -6,12 +6,12 @@
 
 Docker Hub publishing is pending. From the repository root, run `docker compose build` to build both images, or append `analog` or `digital` to build just one. The Dockerfiles check the SHA-256 digests of Magic, SBY and GF180 downloads before extraction. System packages may change between builds.
 
-If you received the original offline bundle, put both tar files and their SHA-256 sidecars in a sibling directory named `openic-dist`. Check the hashes against a trusted source before loading.
+If you received a locally exported 0.1.0 offline bundle, put both tar files and their SHA-256 sidecars in a sibling directory named `openic-dist`. Check the hashes against a trusted source before loading.
 
 ```bash
 python scripts/verify.py ../openic-dist
-docker load -i ../openic-dist/openic-analog-0.1.0-rc1.tar
-docker load -i ../openic-dist/openic-digital-0.1.0-rc1.tar
+docker load -i ../openic-dist/openic-analog-0.1.0.tar
+docker load -i ../openic-dist/openic-digital-0.1.0.tar
 ```
 
 ## Run the examples

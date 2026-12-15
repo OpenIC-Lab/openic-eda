@@ -2,7 +2,7 @@
 
 [English home](README.en.md) · [简体中文](RESULTS.md)
 
-These are local results from the first release candidate. The [GitHub Actions template](ci/check.yml) is inactive. It defines separate analog and digital jobs with no publishing step.
+These are local results from the first release candidate. See the [GitHub Actions workflow](.github/workflows/test.yml) for current checks. It defines separate analog and digital jobs with no publishing step.
 
 ## Analog
 
@@ -34,7 +34,7 @@ Units apply to every time value in each row. Changing the clock period also chan
 Run the relaxed test from the repository root in Bash or PowerShell. Use a disposable container because the script edits its internal constraint file.
 
 ```bash
-docker run --rm --network none -e NUM_CORES=3 -v "${PWD}/digital/relaxed.sh:/relaxed.sh:ro" openiclab/digital:0.1.0-rc1 bash /relaxed.sh nangate45
+docker run --rm --network none -e NUM_CORES=3 -v "${PWD}/digital/relaxed.sh:/relaxed.sh:ro" openiclab/digital:0.1.0 bash /relaxed.sh nangate45
 ```
 
 Replace `nangate45` with `asap7` or `sky130hd`. The original Nangate45 default run used four cores. All other results used three. These tests do not cover full DRC, LVS or foundry signoff.

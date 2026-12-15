@@ -1,0 +1,27 @@
+name: EDA regression
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [analog, digital]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: docker compose config --quiet
+      - name: Build and test offline
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          docker build -t "openic-test:$TARGET" -f "$TARGET/Dockerfile" .
+          bash scripts/test.sh "openic-test:$TARGET" "$TARGET"

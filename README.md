@@ -40,3 +40,7 @@ docker compose run --build --rm digital   # 从 RTL 到 GDS，默认使用 Nanga
 ```
 
 已有镜像时可省略 `--build`。数字实验结果保存在 `runs/digital/`。默认时钟下的时序违例和对照实验见[实测结果](RESULTS.md)。
+
+## 许可与贡献
+
+OpenIC 原创部分采用 [Apache-2.0](LICENSE)。第三方工具、工艺库和模型保留各自许可。参见[第三方声明](THIRD_PARTY_NOTICES.md)和[贡献指南](CONTRIBUTING.md)。

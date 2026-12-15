@@ -8,7 +8,7 @@ root.mkdir(exist_ok=True)
 
 
 def inventory(kind):
-    tag = f"openiclab/{kind}:0.1.0-rc1"
+    tag = f"openiclab/{kind}:0.1.0"
     meta = json.loads(subprocess.check_output(["docker", "image", "inspect", tag]))[0]
     info = {k: meta[k] for k in ["Id", "Architecture", "Os", "Size", "RootFS"]}
     info["tag"] = tag

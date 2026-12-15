@@ -40,3 +40,7 @@ docker compose run --build --rm digital   # Run RTL to GDS on Nangate45
 ```
 
 Once the image is built, omit `--build`. Digital outputs go to `runs/digital/`. All three default clock constraints produced setup violations. See the [timing comparison](RESULTS.en.md) for the relaxed runs.
+
+## License and contributions
+
+Original OpenIC contributions are licensed under [Apache-2.0](LICENSE). Tools, PDKs and models retain their own terms. See [third-party notices](THIRD_PARTY_NOTICES.md) and the [contributing guide](CONTRIBUTING.md).

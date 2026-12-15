@@ -17,7 +17,7 @@ docker compose run --rm digital openic-test asap7
 docker compose run --rm digital openic-test sky130hd
 ~~~
 
-数字输出在 runs/digital 下，每次使用独立目录。Windows 挂载大目录时速度会降低。快速验证可用 docker run --rm --network none openiclab/digital:0.1.0-rc1，退出即丢弃结果。
+数字输出在 runs/digital 下，每次使用独立目录。Windows 挂载大目录时速度会降低。快速验证可用 docker run --rm --network none openiclab/digital:0.1.0，退出即丢弃结果。
 
 ~~~powershell
 docker compose run --rm analog bash
@@ -38,8 +38,8 @@ make -C "$FLOW_HOME" DESIGN_HOME=/work/designs DESIGN_CONFIG=/work/designs/nanga
 
 ~~~powershell
 python scripts/verify.py ../openic-dist
-docker load -i ../openic-dist/openic-analog-0.1.0-rc1.tar
-docker load -i ../openic-dist/openic-digital-0.1.0-rc1.tar
+docker load -i ../openic-dist/openic-analog-0.1.0.tar
+docker load -i ../openic-dist/openic-digital-0.1.0.tar
 ~~~
 
 ## 从源码构建
@@ -60,4 +60,4 @@ python scripts/inventory.py ../openic-dist/inventory
 
 ## 持续集成
 
-ci/check.yml 是 GitHub Actions 模板。具备工作流写入权限的维护者可将它移至 .github/workflows/check.yml 启用。模板只构建并测试镜像，不推送镜像。
+提交到 main 或发起拉取请求时，GitHub Actions 会构建两套镜像并断网测试。每周扫描镜像漏洞。Docker Hub 发布需要单独配置，详见[发布说明](RELEASE.md)。

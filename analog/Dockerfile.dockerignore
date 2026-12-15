@@ -1,0 +1,11 @@
+*
+!LICENSE
+!NOTICE
+!THIRD_PARTY_NOTICES.md
+!analog/
+!analog/Dockerfile
+!analog/smoke.py
+!analog/spiceinit
+!analog/LICENSE.fd_pr
+!analog/cases/
+!analog/cases/**

@@ -38,14 +38,16 @@ FROM runtime
 RUN apt-get purge -y magic
 COPY --from=compiler /opt/magic /opt/magic
 COPY --from=compiler /tmp/magic/LICENSE /opt/magic/LICENSE
-LABEL org.opencontainers.image.title="OpenIC Analog" org.opencontainers.image.version="0.1.0-rc1"
+LABEL org.opencontainers.image.source="https://github.com/OpenIC-Lab/openic-eda"
+LABEL org.opencontainers.image.title="OpenIC Analog" org.opencontainers.image.version="0.1.0"
 ENV PATH=/opt/magic/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8
 RUN python3 -c "import numpy"
 ENV PDK_ROOT=/pdks PDK=gf180mcuD DISPLAY=""
 COPY --from=pdk /tmp/gf180mcuD /pdks/gf180mcuD
-COPY LICENSE.fd_pr /pdks/gf180mcuD/
-COPY cases/ /opt/cases/
-COPY spiceinit /root/.spiceinit
-COPY smoke.py /opt/smoke.py
+COPY analog/LICENSE.fd_pr /pdks/gf180mcuD/
+COPY analog/cases/ /opt/cases/
+COPY analog/spiceinit /root/.spiceinit
+COPY analog/smoke.py /opt/smoke.py
 WORKDIR /work
 CMD ["python3","/opt/smoke.py"]
+COPY LICENSE NOTICE THIRD_PARTY_NOTICES.md /usr/local/share/licenses/openic-eda/

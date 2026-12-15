@@ -1,0 +1,9 @@
+*
+!LICENSE
+!NOTICE
+!THIRD_PARTY_NOTICES.md
+!digital/
+!digital/Dockerfile
+!digital/smoke
+!digital/logic.sby
+!digital/check_gcd.py

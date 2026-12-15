@@ -1,7 +1,0 @@
-*
-!Dockerfile
-!smoke.py
-!spiceinit
-!LICENSE.fd_pr
-!cases/
-!cases/**
