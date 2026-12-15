@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: analog/Dockerfile
-    image: openiclab/analog:0.1.0
+    image: ghcr.io/openic-lab/analog:0.1.0
     network_mode: none
     volumes:
       - ./runs/analog:/work
@@ -11,7 +11,7 @@ services:
     build:
       context: .
       dockerfile: digital/Dockerfile
-    image: openiclab/digital:0.1.0
+    image: ghcr.io/openic-lab/digital:0.1.0
     network_mode: none
     environment:
       NUM_CORES: "4"

@@ -15,7 +15,7 @@
 默认配置的建立时间均有违例。对照实验只改 SDC 的 clk_period，按周期计算的 I/O 延迟也随之改变。两组结果不可用来宣称算法性能改善。默认 Nangate45 用 4 线程，其他各次用 3 线程。对照用一次性容器，不要挂载自有 FLOW_HOME。脚本读取 6_report.json，对 setup、hold 最差裕量均要求非负。
 
 ~~~powershell
-docker run --rm --network none -e NUM_CORES=3 -v "${PWD}/digital/relaxed.sh:/relaxed.sh:ro" openiclab/digital:0.1.0 bash /relaxed.sh nangate45
+docker run --rm --network none -e NUM_CORES=3 -v "${PWD}/digital/relaxed.sh:/relaxed.sh:ro" ghcr.io/openic-lab/digital:0.1.0 bash /relaxed.sh nangate45
 ~~~
 
 最后一个参数可替换为 asap7 或 sky130hd。原始报告位于离线包旁的 reports 目录。

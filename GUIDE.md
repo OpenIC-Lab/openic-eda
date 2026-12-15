@@ -4,7 +4,7 @@
 
 [返回首页](README.md)
 
-当前镜像尚未发布到 Docker Hub。首次使用请先[从源码构建](#从源码构建)，或[导入离线包](#从离线包安装)。
+可通过 `docker compose pull` 从 GHCR 获取镜像，也可以[从源码构建](#从源码构建)，或[导入离线包](#从离线包安装)。
 
 ## 在本机使用
 
@@ -17,7 +17,7 @@ docker compose run --rm digital openic-test asap7
 docker compose run --rm digital openic-test sky130hd
 ~~~
 
-数字输出在 runs/digital 下，每次使用独立目录。Windows 挂载大目录时速度会降低。快速验证可用 docker run --rm --network none openiclab/digital:0.1.0，退出即丢弃结果。
+数字输出在 runs/digital 下，每次使用独立目录。Windows 挂载大目录时速度会降低。快速验证可用 docker run --rm --network none ghcr.io/openic-lab/digital:0.1.0，退出即丢弃结果。
 
 ~~~powershell
 docker compose run --rm analog bash
@@ -42,6 +42,13 @@ docker load -i ../openic-dist/openic-analog-0.1.0.tar
 docker load -i ../openic-dist/openic-digital-0.1.0.tar
 ~~~
 
+早期离线包使用本地标签。如果导入后显示为 `openiclab/`，请补充 Compose 使用的标签。
+
+~~~powershell
+docker tag openiclab/analog:0.1.0 ghcr.io/openic-lab/analog:0.1.0
+docker tag openiclab/digital:0.1.0 ghcr.io/openic-lab/digital:0.1.0
+~~~
+
 ## 从源码构建
 
 ~~~bash
@@ -60,4 +67,4 @@ python scripts/inventory.py ../openic-dist/inventory
 
 ## 持续集成
 
-提交到 main 或发起拉取请求时，GitHub Actions 会构建两套镜像并断网测试。每周扫描镜像漏洞。Docker Hub 发布需要单独配置，详见[发布说明](RELEASE.md)。
+提交到 main 或发起拉取请求时，GitHub Actions 会构建两套镜像并断网测试。每周扫描镜像漏洞。容器镜像由 GitHub Actions 发布到 GHCR，详见[发布说明](RELEASE.md)。

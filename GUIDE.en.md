@@ -4,7 +4,7 @@
 
 ## Build or import the images
 
-Docker Hub publishing is pending. From the repository root, run `docker compose build` to build both images, or append `analog` or `digital` to build just one. The Dockerfiles check the SHA-256 digests of Magic, SBY and GF180 downloads before extraction. System packages may change between builds.
+The release registry is `ghcr.io/openic-lab`. Use `docker compose pull` for prebuilt images. To build locally, follow the steps below. From the repository root, run `docker compose build` to build both images, or append `analog` or `digital` to build just one. The Dockerfiles check the SHA-256 digests of Magic, SBY and GF180 downloads before extraction. System packages may change between builds.
 
 If you received a locally exported 0.1.0 offline bundle, put both tar files and their SHA-256 sidecars in a sibling directory named `openic-dist`. Check the hashes against a trusted source before loading.
 
@@ -12,6 +12,13 @@ If you received a locally exported 0.1.0 offline bundle, put both tar files and 
 python scripts/verify.py ../openic-dist
 docker load -i ../openic-dist/openic-analog-0.1.0.tar
 docker load -i ../openic-dist/openic-digital-0.1.0.tar
+```
+
+If the original bundle loaded images under the old local names, add the Compose tags before running offline.
+
+```bash
+docker tag openiclab/analog:0.1.0 ghcr.io/openic-lab/analog:0.1.0
+docker tag openiclab/digital:0.1.0 ghcr.io/openic-lab/digital:0.1.0
 ```
 
 ## Run the examples

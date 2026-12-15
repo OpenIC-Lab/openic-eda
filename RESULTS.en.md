@@ -34,7 +34,7 @@ Units apply to every time value in each row. Changing the clock period also chan
 Run the relaxed test from the repository root in Bash or PowerShell. Use a disposable container because the script edits its internal constraint file.
 
 ```bash
-docker run --rm --network none -e NUM_CORES=3 -v "${PWD}/digital/relaxed.sh:/relaxed.sh:ro" openiclab/digital:0.1.0 bash /relaxed.sh nangate45
+docker run --rm --network none -e NUM_CORES=3 -v "${PWD}/digital/relaxed.sh:/relaxed.sh:ro" ghcr.io/openic-lab/digital:0.1.0 bash /relaxed.sh nangate45
 ```
 
 Replace `nangate45` with `asap7` or `sky130hd`. The original Nangate45 default run used four cores. All other results used three. These tests do not cover full DRC, LVS or foundry signoff.

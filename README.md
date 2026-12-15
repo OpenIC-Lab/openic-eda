@@ -32,14 +32,15 @@
 
 ## 快速开始
 
-在仓库根目录选择一条命令。首次运行需要联网构建镜像，实验可离线运行。支持 Linux/amd64 和 Docker Desktop 的 Linux 容器。
+使用 Linux/amd64 或 Docker Desktop 的 Linux 容器。任选一条命令运行内置实验。
 
 ```bash
-docker compose run --build --rm analog    # 运行两项模拟仿真
-docker compose run --build --rm digital   # 从 RTL 到 GDS，默认使用 Nangate45
+docker run --rm --network none ghcr.io/openic-lab/analog:0.1.0
+docker run --rm --network none ghcr.io/openic-lab/digital:0.1.0
 ```
 
-已有镜像时可省略 `--build`。数字实验结果保存在 `runs/digital/`。默认时钟下的时序违例和对照实验见[实测结果](RESULTS.md)。
+如无法拉取镜像，在仓库根目录运行 `docker compose run --build --rm analog` 或 `docker compose run --build --rm digital`，从源码构建并运行。
+数字实验结果保存在 `runs/digital/`。默认时钟下的时序违例和对照实验见[实测结果](RESULTS.md)。
 
 ## 许可与贡献
 

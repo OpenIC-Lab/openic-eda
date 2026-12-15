@@ -19,7 +19,10 @@ for kind in ("analog", "digital"):
             raise ValueError(path)
     with tarfile.open(path) as t:
         manifest = json.load(t.extractfile("manifest.json"))[0]
-        if f"openiclab/{kind}:0.1.0" not in manifest["RepoTags"]:
+        tags = {
+            f"{prefix}/{kind}:0.1.0" for prefix in ("openiclab", "ghcr.io/openic-lab")
+        }
+        if not tags.intersection(manifest["RepoTags"]):
             raise ValueError(kind)
         for obj in [manifest["Config"], *manifest["Layers"]]:
             if digest(t.extractfile(obj)) != obj.split("/")[-1]:

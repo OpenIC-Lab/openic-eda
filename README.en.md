@@ -32,14 +32,15 @@
 
 ## Quick start
 
-Run either command from the repository root on Linux/amd64 or Docker Desktop with Linux containers. The first build needs internet access. Simulations and the physical design flow run offline.
+Run either example on Linux/amd64 or Docker Desktop with Linux containers.
 
 ```bash
-docker compose run --build --rm analog    # Run both analog examples
-docker compose run --build --rm digital   # Run RTL to GDS on Nangate45
+docker run --rm --network none ghcr.io/openic-lab/analog:0.1.0
+docker run --rm --network none ghcr.io/openic-lab/digital:0.1.0
 ```
 
-Once the image is built, omit `--build`. Digital outputs go to `runs/digital/`. All three default clock constraints produced setup violations. See the [timing comparison](RESULTS.en.md) for the relaxed runs.
+If a pull fails, build and run from the repository root with `docker compose run --build --rm analog` or `docker compose run --build --rm digital`. Compose keeps digital outputs in `runs/digital/`.
+All three default clock constraints produced setup violations. See the [timing comparison](RESULTS.en.md) for the relaxed runs.
 
 ## License and contributions
 
