@@ -5,3 +5,9 @@ compose.local.yaml
 __pycache__/
 .env
 analog/Dockerfile.local
+*.tgz
+*.tar.gz
+*.tar.zst
+*.zip
+analog/pdks/
+.ruff_cache/

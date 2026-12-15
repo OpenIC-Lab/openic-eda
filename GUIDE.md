@@ -2,6 +2,8 @@
 
 [返回首页](README.md)
 
+当前镜像尚未发布到 Docker Hub。首次使用请先[从源码构建](#从源码构建)，或[导入离线包](#从离线包安装)。
+
 ## 在本机使用
 
 在项目根目录运行。两个服务默认断网、无监听端口、无需后台运行。
@@ -33,7 +35,7 @@ make -C "$FLOW_HOME" DESIGN_HOME=/work/designs DESIGN_CONFIG=/work/designs/nanga
 把两个 tar 及同名 .sha256 放在同一个目录。以下示例假定它和本项目相邻。校验脚本检查文件 SHA-256、标签、配置及各层摘要。请从可信渠道获取摘要。
 
 ~~~powershell
-python verify.py ../openic-dist
+python scripts/verify.py ../openic-dist
 docker load -i ../openic-dist/openic-analog-0.1.0-rc1.tar
 docker load -i ../openic-dist/openic-digital-0.1.0-rc1.tar
 ~~~
@@ -41,12 +43,11 @@ docker load -i ../openic-dist/openic-digital-0.1.0-rc1.tar
 ## 从源码构建
 
 ~~~bash
-docker build -t openiclab/analog:0.1.0-rc1 analog
-docker build -t openiclab/digital:0.1.0-rc1 digital
-python inventory.py ../openic-dist/inventory
+docker compose build
+python scripts/inventory.py ../openic-dist/inventory
 ~~~
 
-需要联网构建。数字基础镜像以摘要固定。Ubuntu 包和间接依赖可能变化，论文实验请保存 tar、清单、RTL、脚本、约束、线程数与报告。仓库只包含两个模拟回归用例所需的三份输入，常规构建无需运行 prepare.py。该脚本仅供维护者从相同结构的本地数据目录重新提取。
+构建时按固定版本下载 Magic、SBY 和 GF180MCU-D，解压前核对 SHA-256。模拟镜像只保留所需工艺文件。系统包和间接依赖仍可能更新，论文复现请保存镜像归档、工具清单和实验约束。
 
 ## 覆盖范围
 

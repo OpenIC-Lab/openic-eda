@@ -2,8 +2,6 @@
 !Dockerfile
 !smoke.py
 !spiceinit
-!pdks/
-!pdks/**
+!LICENSE.fd_pr
 !cases/
 !cases/**
-!magic.tar.gz

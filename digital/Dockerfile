@@ -8,6 +8,14 @@ COPY check_gcd.py /opt/openic/
 COPY --chmod=755 smoke /usr/local/bin/openic-test
 CMD ["openic-test"]
 LABEL org.opencontainers.image.title="OpenIC Digital" org.opencontainers.image.version="0.1.0-rc1"
-RUN --mount=type=bind,source=sby.tgz,target=/tmp/sby.tgz cd /tmp && tar xzf sby.tgz && make -C sby-main install && install -D sby-main/COPYING /usr/local/share/licenses/sby/COPYING && rm -rf /tmp/sby-main
+# SymbiYosys, upstream commit b21f778
+RUN set -eu; \
+    curl -fsSL --retry 4 https://codeload.github.com/YosysHQ/sby/tar.gz/b21f778333efc1e7c33fe22b56d43f87e4f759d4 -o /tmp/sby.tgz; \
+    echo "0d9d9b8329b913a5bf82bac12b2e9f40df0dc7d5d77360bc7dae5783757e9c17  /tmp/sby.tgz" | sha256sum -c -; \
+    mkdir /tmp/sby; \
+    tar xzf /tmp/sby.tgz -C /tmp/sby --strip-components=1; \
+    make -C /tmp/sby install; \
+    install -D /tmp/sby/COPYING /usr/local/share/licenses/sby/COPYING; \
+    rm -rf /tmp/sby /tmp/sby.tgz
 COPY logic.sby /opt/openic/
 RUN cd /tmp && sby -f -d /tmp/logic /opt/openic/logic.sby && rm -rf /tmp/logic

@@ -23,18 +23,18 @@
 
 ## 选择镜像
 
-| 镜像 | 可以做什么 | 已跑通的示例 |
+| 镜像 | 适合做什么 | 内置示例 |
 | --- | --- | --- |
-| [Analog](analog/) | 用 ngspice 仿真 GF180MCU-D 电路，测量静态电流、输出电压和瞬态响应。用 Magic、KLayout 查看版图。 | LDO 工作点分析、功率级瞬态仿真 |
-| [Digital](digital/) | 用 cocotb 和 Icarus 验证 RTL，用 Yosys 和 OpenROAD 完成综合、布局布线、寄生参数提取和时序分析，生成 GDS。 | 在 Nangate45、ASAP7 和 SKY130 HD 上实现最大公约数电路（GCD） |
+| [Analog](analog/) | 用 ngspice 做 GF180 晶体管级仿真，测量静态电流、输出电压和瞬态响应。 | LDO 工作点、功率级瞬态波形 |
+| [Digital](digital/) | 用 cocotb 验证 RTL，用 Yosys 和 OpenROAD 完成综合、布局布线和时序分析，生成 GDS。 | 在 Nangate45、ASAP7 和 SKY130 HD 上实现最大公约数电路（GCD） |
 
 ## 快速开始
 
-当前版本为 `0.1.0-rc1`（Linux/amd64），尚未发布到 Docker Hub。请先按[使用指南](GUIDE.md)构建镜像或导入离线包，再在仓库根目录运行以下命令。
+在仓库根目录选择一条命令。首次运行需要联网构建镜像，实验可离线运行。支持 Linux/amd64 和 Docker Desktop 的 Linux 容器。
 
 ```bash
-docker compose run --rm analog    # 运行两个模拟电路示例
-docker compose run --rm digital   # 在 Nangate45 上运行 GCD 全流程
+docker compose run --build --rm analog    # 运行两项模拟仿真
+docker compose run --build --rm digital   # 从 RTL 到 GDS，默认使用 Nangate45
 ```
 
-数字实验结果保存在 `runs/digital/`。三个平台在默认时钟下均有建立时间违例，放宽时钟后均通过建立和保持时间检查。详见[时序对照表](RESULTS.md)。
+已有镜像时可省略 `--build`。数字实验结果保存在 `runs/digital/`。默认时钟下的时序违例和对照实验见[实测结果](RESULTS.md)。

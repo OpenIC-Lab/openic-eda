@@ -1,10 +1,12 @@
 services:
   analog:
+    build: ./analog
     image: openiclab/analog:0.1.0-rc1
     network_mode: none
     volumes:
       - ./runs/analog:/work
   digital:
+    build: ./digital
     image: openiclab/digital:0.1.0-rc1
     network_mode: none
     environment:
