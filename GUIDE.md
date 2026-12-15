@@ -56,7 +56,7 @@ docker compose build
 python scripts/inventory.py ../openic-dist/inventory
 ~~~
 
-构建时按固定版本下载 Magic、SBY 和 GF180MCU-D，解压前核对 SHA-256。模拟镜像只保留所需工艺文件。系统包和间接依赖仍可能更新，论文复现请保存镜像归档、工具清单和实验约束。
+构建时核对 Magic、GF180MCU-D 下载包的 SHA-256，并验证 SBY 的 Git 提交和源码树。模拟镜像只保留所需工艺文件。系统包和间接依赖仍可能更新，论文复现请保存镜像归档、工具清单和实验约束。
 
 ## 覆盖范围
 

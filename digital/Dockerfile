@@ -9,15 +9,18 @@ COPY --chmod=755 digital/smoke /usr/local/bin/openic-test
 CMD ["openic-test"]
 LABEL org.opencontainers.image.source="https://github.com/OpenIC-Lab/openic-eda"
 LABEL org.opencontainers.image.title="OpenIC Digital" org.opencontainers.image.version="0.1.0"
-# SymbiYosys, upstream commit b21f778
+# SBY v0.72 uses export-subst for .gittag, so generated archives can change.
 RUN set -eu; \
-    curl -fsSL --retry 4 https://codeload.github.com/YosysHQ/sby/tar.gz/b21f778333efc1e7c33fe22b56d43f87e4f759d4 -o /tmp/sby.tgz; \
-    echo "0d9d9b8329b913a5bf82bac12b2e9f40df0dc7d5d77360bc7dae5783757e9c17  /tmp/sby.tgz" | sha256sum -c -; \
-    mkdir /tmp/sby; \
-    tar xzf /tmp/sby.tgz -C /tmp/sby --strip-components=1; \
+    rev=b21f778333efc1e7c33fe22b56d43f87e4f759d4; \
+    git init -q /tmp/sby; \
+    for delay in 0 2 5; do sleep "$delay"; git -C /tmp/sby fetch -q --depth=1 --no-tags https://github.com/YosysHQ/sby.git "$rev" && break; done; \
+    test "$(git -C /tmp/sby rev-parse FETCH_HEAD)" = "$rev"; \
+    test "$(git -C /tmp/sby rev-parse FETCH_HEAD^{tree})" = 02a38412f053e607caff195a2f1cde38450a80e6; \
+    git -C /tmp/sby checkout -q --detach "$rev"; \
+    echo v0.72 > /tmp/sby/.gittag; \
     make -C /tmp/sby install; \
     install -D /tmp/sby/COPYING /usr/local/share/licenses/sby/COPYING; \
-    rm -rf /tmp/sby /tmp/sby.tgz
+    rm -rf /tmp/sby
 COPY digital/logic.sby /opt/openic/
 RUN cd /tmp && sby -f -d /tmp/logic /opt/openic/logic.sby && rm -rf /tmp/logic
 COPY LICENSE NOTICE THIRD_PARTY_NOTICES.md /usr/local/share/licenses/openic-eda/

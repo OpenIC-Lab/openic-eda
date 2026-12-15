@@ -4,7 +4,7 @@
 
 ## Build or import the images
 
-The release registry is `ghcr.io/openic-lab`. Use `docker compose pull` for prebuilt images. To build locally, follow the steps below. From the repository root, run `docker compose build` to build both images, or append `analog` or `digital` to build just one. The Dockerfiles check the SHA-256 digests of Magic, SBY and GF180 downloads before extraction. System packages may change between builds.
+The release registry is `ghcr.io/openic-lab`. Use `docker compose pull` for prebuilt images. To build locally, follow the steps below. From the repository root, run `docker compose build` to build both images, or append `analog` or `digital` to build just one. The Dockerfiles verify SHA-256 digests for Magic and GF180 archives and check the pinned Git commit and tree for SBY. System packages may change between builds.
 
 If you received a locally exported 0.1.0 offline bundle, put both tar files and their SHA-256 sidecars in a sibling directory named `openic-dist`. Check the hashes against a trusted source before loading.
 
