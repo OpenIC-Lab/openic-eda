@@ -29,10 +29,10 @@ Use **Analog** for schematics, transistor-level simulation and layout editing. U
 
 | Process / platform | Node | Analog | Digital |
 | --- | --- | --- | --- |
-| GF180MCU | 180 nm | **Tested** · GF180MCU-D subset, LDO operating point, power stage transient and Magic technology loading | Included, untested · `gf180` |
-| Nangate45 | 45 nm academic library | — | **Tested** · `nangate45` (default) |
-| ASAP7 | 7 nm predictive process | — | **Tested** · `asap7` |
-| SKY130 HD | 130 nm high-density library | — | **Tested** · `sky130hd` |
+| GF180MCU | 180 nm | ✅ **Tested** · GF180MCU-D subset, LDO operating point, power stage transient and Magic technology loading | Included, untested · `gf180` |
+| Nangate45 | 45 nm academic library | — | ✅ **Tested** · `nangate45` (default) |
+| ASAP7 | 7 nm predictive process | — | ✅ **Tested** · `asap7` |
+| SKY130 HD | 130 nm high-density library | — | ✅ **Tested** · `sky130hd` |
 | SKY130 HS | 130 nm high-speed library | — | Included, untested · `sky130hs` |
 | IHP SG13G2 | 130 nm BiCMOS | — | Included, untested · `ihp-sg13g2` |
 | GT2N | 2 nm GAAFET research platform | — | Included, untested · `gt2n` |
@@ -44,28 +44,34 @@ Analog includes GF180MCU-D devices, simulation models and selected layout config
 
 ## Tools by task
 
-| Image | Task | Tool | What it does |
-| --- | --- | --- | --- |
-| Analog | Schematic capture | Xschem | Draw circuits and generate SPICE netlists |
-| Analog | Circuit simulation | ngspice 42 | Compute DC operating points and run AC and transient analyses |
-| Analog | Layout editing | Magic | Draw layouts and check geometry against process rules |
-| Analog | Layout inspection | KLayout desktop | Inspect GDS layers, cell hierarchy and dimensions |
-| Analog | Layout versus schematic | Netgen configuration | GF180 setup files only. Install Netgen separately to run LVS |
-| Both | Data analysis | Python, NumPy | Process waveforms, calculate errors and summarize metrics |
-| Digital | RTL simulation | Icarus Verilog, vvp | Compile and run Verilog testbenches |
-| Digital | RTL lint | Verilator | Check syntax and bit widths. The example uses Verilator only for lint |
-| Digital | Verification | cocotb | Drive RTL from Python and compare outputs with a reference model |
-| Digital | Regression testing | pytest | Organize test cases, run suites and report failures |
-| Digital | Formal verification | SymbiYosys (SBY), Z3 | SBY runs proofs and Z3 solves constraints. The example proves one Boolean identity |
-| Digital | Equivalence checking | Kepler Formal | Compare combinational or sequential behavior across two designs |
-| Digital | Logic synthesis | Yosys, ABC | Yosys synthesizes RTL into a netlist. ABC optimizes logic and maps it to standard cells |
-| Digital | Flow automation | OpenROAD Flow Scripts (ORFS) | Run synthesis, physical design and GDS generation in sequence |
-| Digital | Physical design | OpenROAD | Plan the floorplan and power grid, place cells, synthesize clock trees and route nets |
-| Digital | Parasitic extraction | OpenRCX (integrated) | Extract routing resistance and capacitance and write SPEF |
-| Digital | Static timing analysis | OpenSTA (integrated) | Check setup and hold times and report critical paths and slack |
-| Digital | Layout scripting | KLayout Python | Read GDS and check the top cell and layout bounds |
+✅ Included in the image, either standalone or integrated. A dash means the named tool or interface is absent. The checks indicate availability, not full validation.
 
-GUI tools need an external display. The images omit standalone EQY and a full UVM environment. The examples do not cover full DRC, LVS or tapeout signoff.
+| Task | Tool | Analog | Digital | What it does |
+| --- | --- | :---: | :---: | --- |
+| Schematic capture | Xschem | ✅ | — | Draw schematics, connect devices and export SPICE netlists |
+| Circuit simulation | ngspice 42 | ✅ | — | Compute DC operating points, AC response and transient waveforms |
+| Layout editing | Magic | ✅ | — | Draw devices and interconnects and check geometry against process rules |
+| Layout viewer | KLayout GUI | ✅ | — | Open GDS files, inspect layers and hierarchy, and measure distances |
+| Layout vs. schematic | Netgen | — | — | Compare extracted and schematic netlists. Analog ships GF180 setup files only |
+| Automation | Python 3 | ✅ | ✅ | Automate experiments and parse reports |
+| Data analysis | NumPy | ✅ | ✅ | Analyze waveforms and compare measurements with reference values |
+| RTL compilation | Icarus Verilog | — | ✅ | Compile Verilog designs and testbenches with `iverilog` |
+| RTL simulation | vvp | — | ✅ | Run Icarus simulations and trace signal changes over time |
+| Lint and simulation | Verilator | — | ✅ | Check widths and syntax or generate a C++ simulation model. The example uses lint only |
+| Functional verification | cocotb | — | ✅ | Drive signals from Python and compare RTL outputs with a reference model |
+| Regression testing | pytest | — | ✅ | Run test suites and report failures |
+| Formal verification | SymbiYosys (SBY) | — | ✅ | Run proof tasks to check design assertions |
+| Constraint solving | Z3 | — | ✅ | Solve logic constraints and search for counterexamples |
+| Equivalence checking | Kepler Formal | — | ✅ | Compare combinational or sequential behavior across two designs |
+| Logic synthesis | Yosys | — | ✅ | Synthesize RTL into a gate-level netlist |
+| Logic optimization | ABC | — | ✅ | Optimize logic and map it to standard cells through Yosys |
+| Flow automation | ORFS | — | ✅ | Run synthesis, physical design, reporting and GDS export |
+| Physical design | OpenROAD | — | ✅ | Plan the floorplan and power grid, place cells, build clock trees and route nets |
+| Parasitic extraction | OpenRCX | — | ✅ | Extract routing resistance and capacitance in OpenROAD and write SPEF |
+| Static timing analysis | OpenSTA | — | ✅ | Check setup and hold times and identify critical paths in OpenROAD |
+| Layout scripting | KLayout Python | — | ✅ | Read GDS in Python and check top cells and layout bounds |
+
+GUI tools require an external display. The SBY example proves one Boolean identity. The examples do not cover full DRC, LVS or tapeout signoff.
 
 ## Quick start
 

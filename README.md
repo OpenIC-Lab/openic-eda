@@ -29,10 +29,10 @@
 
 | 工艺 / 平台 | 节点 | Analog 模拟 | Digital 数字 |
 | --- | --- | --- | --- |
-| GF180MCU | 180 nm | **已实测** · GF180MCU-D 子集，LDO 工作点、功率级瞬态、Magic 加载工艺 | 内置未测 · `gf180` |
-| Nangate45 | 45 nm 学术库 | — | **已实测** · `nangate45`，默认平台 |
-| ASAP7 | 7 nm 预测工艺 | — | **已实测** · `asap7` |
-| SKY130 HD | 130 nm 高密度库 | — | **已实测** · `sky130hd` |
+| GF180MCU | 180 nm | ✅ **已实测** · GF180MCU-D 子集，LDO 工作点、功率级瞬态、Magic 加载工艺 | 内置未测 · `gf180` |
+| Nangate45 | 45 nm 学术库 | — | ✅ **已实测** · `nangate45`，默认平台 |
+| ASAP7 | 7 nm 预测工艺 | — | ✅ **已实测** · `asap7` |
+| SKY130 HD | 130 nm 高密度库 | — | ✅ **已实测** · `sky130hd` |
 | SKY130 HS | 130 nm 高速库 | — | 内置未测 · `sky130hs` |
 | IHP SG13G2 | 130 nm BiCMOS | — | 内置未测 · `ihp-sg13g2` |
 | GT2N | 2 nm GAAFET 研究平台 | — | 内置未测 · `gt2n` |
@@ -44,28 +44,34 @@
 
 ## 工具与用途
 
-| 镜像 | 类别 | 工具 | 可以做什么 |
-| --- | --- | --- | --- |
-| Analog | 原理图 | Xschem | 绘制电路，生成 SPICE 网表 |
-| Analog | 电路仿真 | ngspice 42 | 计算直流工作点，运行交流和瞬态分析 |
-| Analog | 版图编辑 | Magic | 绘制版图，按工艺规则检查几何图形 |
-| Analog | 版图查看 | KLayout 桌面版 | 打开 GDS，查看图层、单元层次和尺寸 |
-| Analog | 版图与原理图比对 | Netgen 配置 | 仅含 GF180 配置，需另装 Netgen 才能运行 LVS |
-| 两者 | 数据分析 | Python、NumPy | 处理波形、计算误差、汇总实验指标 |
-| Digital | RTL 仿真 | Icarus Verilog、vvp | 编译并运行 Verilog 测试平台 |
-| Digital | RTL 静态检查 | Verilator | 检查语法和位宽等问题，内置示例仅用它做 lint |
-| Digital | 自动化验证 | cocotb | 用 Python 驱动 RTL，对照参考模型检查输出 |
-| Digital | 回归测试 | pytest | 组织测试用例，批量运行并报告失败 |
-| Digital | 形式化验证 | SymbiYosys（SBY）、Z3 | SBY 调度证明任务，Z3 求解约束。内置测试只证明一条布尔恒等式 |
-| Digital | 等价性检查 | Kepler Formal | 比较两份设计的组合逻辑或时序行为 |
-| Digital | 逻辑综合 | Yosys、ABC | Yosys 将 RTL 综合成网表，ABC 优化逻辑并映射到标准单元 |
-| Digital | 流程自动化 | OpenROAD Flow Scripts（ORFS） | 串联综合、物理设计和 GDS 生成步骤 |
-| Digital | 物理设计 | OpenROAD | 规划芯片和电源网络，完成布局、时钟树综合和布线 |
-| Digital | 寄生参数提取 | OpenRCX（内置） | 提取布线电阻、电容，输出 SPEF |
-| Digital | 静态时序分析 | OpenSTA（内置） | 检查建立和保持时间，报告关键路径与时序裕量 |
-| Digital | 版图脚本 | KLayout Python | 用脚本读取 GDS，检查顶层单元和版图边界 |
+✅ 表示镜像已提供该程序或集成功能，— 表示未提供。打勾只说明工具可用，实测范围见工艺表。
 
-图形工具需要外部显示环境。镜像未集成独立 EQY 或完整 UVM 环境，示例也不覆盖完整 DRC、LVS 或流片签核。
+| 类别 | 工具 | Analog 模拟 | Digital 数字 | 能做什么 |
+| --- | --- | :---: | :---: | --- |
+| 原理图 | Xschem | ✅ | — | 绘制电路、连接器件，导出 SPICE 网表 |
+| 电路仿真 | ngspice 42 | ✅ | — | 计算直流工作点、交流频响和瞬态波形 |
+| 版图编辑 | Magic | ✅ | — | 绘制器件和连线，按工艺规则检查版图几何尺寸 |
+| 版图查看 | KLayout GUI | ✅ | — | 打开 GDS，浏览图层、单元层次，测量尺寸 |
+| 版图与原理图比对 | Netgen | — | — | 比对版图提取网表与原理图网表。模拟版只有 GF180 配置，需另装程序 |
+| 脚本自动化 | Python 3 | ✅ | ✅ | 编写测试脚本，批量运行实验并解析报告 |
+| 数据分析 | NumPy | ✅ | ✅ | 处理波形、计算误差、核对参考值 |
+| RTL 编译 | Icarus Verilog | — | ✅ | 用 `iverilog` 编译 Verilog 设计和测试平台 |
+| RTL 仿真 | vvp | — | ✅ | 运行 Icarus 编译的仿真，观察信号随时间的变化 |
+| RTL 检查与仿真 | Verilator | — | ✅ | 检查位宽和语法，也可生成 C++ 仿真模型。示例只用静态检查 |
+| 功能验证 | cocotb | — | ✅ | 用 Python 施加激励，将 RTL 输出与参考模型比对 |
+| 回归测试 | pytest | — | ✅ | 批量运行测试用例，汇总通过和失败项 |
+| 形式化验证 | SymbiYosys (SBY) | — | ✅ | 调度证明任务，检查设计断言是否成立 |
+| 约束求解 | Z3 | — | ✅ | 求解形式化验证中的逻辑约束，寻找违反断言的输入 |
+| 等价性检查 | Kepler Formal | — | ✅ | 比较两份设计的组合逻辑或时序行为 |
+| 逻辑综合 | Yosys | — | ✅ | 将可综合 RTL 转换为门级网表 |
+| 逻辑优化 | ABC | — | ✅ | 优化逻辑并映射到工艺标准单元，由 Yosys 调用 |
+| 流程自动化 | ORFS | — | ✅ | 串联综合、物理设计、报告生成和 GDS 导出 |
+| 物理设计 | OpenROAD | — | ✅ | 规划芯片与电源网络，执行布局、时钟树综合和布线 |
+| 寄生提取 | OpenRCX | — | ✅ | 在 OpenROAD 内提取布线电阻和电容，生成 SPEF |
+| 静态时序分析 | OpenSTA | — | ✅ | 在 OpenROAD 内检查建立和保持时间，定位关键路径 |
+| 版图脚本 | KLayout Python | — | ✅ | 用 Python 读取 GDS，检查顶层单元和版图边界 |
+
+图形工具需要外部显示环境。SBY 示例只证明一条布尔恒等式，内置实验不覆盖完整 DRC、LVS 或流片签核。
 
 ## 快速开始
 
