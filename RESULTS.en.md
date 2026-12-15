@@ -26,6 +26,24 @@ All seven platforms completed synthesis, placement, clock tree synthesis, routin
 | IHP SG13G2 (ns) | 1.5 | −0.185625 | 0.298839 | 5 | 2.21449 | 0.282585 |
 | GT2N (ps) | 170 | −42.2106 | 0.764395 | 500 | 157.535 | 42.3935 |
 
+## Tool and PDK acceptance · 7/7
+
+The goal is to load the platform, run the tools and produce readable reports. A nonzero rule count is a design result. A missing report, an unmapped layer or a failed tool is a test failure.
+
+| Platform | Endpoints | Nets | Width markers | Opens / shorts | Broken nets detected in control |
+| --- | ---: | ---: | ---: | --- | ---: |
+| gf180 | 1344 | 477 | 41 | 0 / 0 | 474 |
+| nangate45 | 1962 | 730 | 3 | 0 / 0 | 711 |
+| asap7 | 1246 | 403 | 34 | 0 / 0 | 403 |
+| sky130hd | 1358 | 468 | 13 | 0 / 0 | 468 |
+| sky130hs | 1620 | 561 | 18 | 0 / 0 | 561 |
+| ihp-sg13g2 | 1560 | 560 | 170 | 0 / 0 | 560 |
+| gt2n | 1851 | 642 | 0 | 0 / 0 | 642 |
+
+[OpenROAD](digital/pins.tcl) exports signal and clock pin locations and minimum widths from the final ODB. [KLayout](digital/route_check.py) checks top-level routing metal and via landings against those widths. Counts are screening markers. They omit rule exceptions and must not be added to deck DRC counts.
+
+KLayout reconstructs connections using GDS routing geometry, vias and ODB pin shapes. Yosys reads the final Verilog for comparison. All 10,941 endpoints across 3,841 networks agreed. A negative control removed one routing layer in memory and detected splits on every platform. This check excludes power, cell internals and device parameters. It cannot replace transistor-level LVS. The layer maps target the tested stream formats. SKY130 HS uses different top-level layer numbers from HD, so the HD rule deck result was excluded.
+
 ## Independent layout checks
 
 The router's DRC reports were empty on all seven default runs. Independent KLayout checks on the final GDS gave the following counts using the available ORFS decks.

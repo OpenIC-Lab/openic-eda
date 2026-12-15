@@ -27,17 +27,17 @@ Use **Analog** for schematics, transistor-level simulation and layout editing. U
 
 ## Process platforms and test coverage
 
-| Process | Node | Analog | Digital · GCD to GDS | DRC items / LVS |
+| Process | Node | Analog | Digital · GCD to GDS | Width report / signal connectivity |
 | --- | --- | --- | --- | --- |
-| GF180MCU | 180 nm | ✅ GF180MCU-D · 58 device tests and 2 circuit examples | ✅ `gf180` | N/A / N/A |
-| Nangate45 | 45 nm academic | — | ✅ `nangate45` (default) | 0 / N/A |
-| ASAP7 | 7 nm predictive | — | ✅ `asap7` | **44** / N/A |
-| SKY130 HD | 130 nm high density | — | ✅ `sky130hd` | 0 / Match |
-| SKY130 HS | 130 nm high speed | — | ✅ `sky130hs` | N/A / N/A |
-| IHP SG13G2 | 130 nm BiCMOS | — | ✅ `ihp-sg13g2` | **9** / Match |
-| GT2N | 2 nm GAAFET research | — | ✅ `gt2n` · estimated RC only | N/A / N/A |
+| GF180MCU | 180 nm | ✅ GF180MCU-D · 58 device tests and 2 circuit examples | ✅ `gf180` | ✅ Generated / Match |
+| Nangate45 | 45 nm academic | — | ✅ `nangate45` (default) | ✅ Generated / Match |
+| ASAP7 | 7 nm predictive | — | ✅ `asap7` | ✅ Generated / Match |
+| SKY130 HD | 130 nm high density | — | ✅ `sky130hd` | ✅ Generated / Match |
+| SKY130 HS | 130 nm high speed | — | ✅ `sky130hs` | ✅ Generated / Match |
+| IHP SG13G2 | 130 nm BiCMOS | — | ✅ `ihp-sg13g2` | ✅ Generated / Match |
+| GT2N | 2 nm GAAFET research | — | ✅ `gt2n` · estimated RC only | ✅ Generated / Match |
 
-✅ marks a completed example. A dash means the platform is absent. DRC and LVS refer to the digital layout under default constraints. N/A means the platform has no configured ORFS deck for that check. All seven default runs had setup violations. All seven met setup and hold checks with relaxed clocks. [Measurements and rerun commands](RESULTS.en.md)
+All seven GCD runs produced GDS, timing and routing reports. The signal connectivity check compares top-level routes with the gate netlist. It excludes cell internals and power rails. Where ORFS supplies rule decks, 4/4 DRC reports were readable and 2/2 LVS comparisons matched. [See counts, timing violations and test limits](RESULTS.en.md).
 
 Analog includes selected GF180MCU-D models and layout files. Digital includes `sky130io`, `sky130ram` and `common` as supporting resources.
 

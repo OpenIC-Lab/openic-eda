@@ -17,6 +17,19 @@ for p in "$@"; do
   }
   out=$(head -1 "$run/flow.log")
   echo "GDS verified in $out"
+  python3 /audit/route_check.py "$p" "$out/results/$p/gcd/base" "$run"
+  if OPENIC_NEGATIVE_TEST=1 python3 /audit/route_check.py "$p" "$out/results/$p/gcd/base" "$run/negative" > "$run/negative.log"; then
+    echo "Broken route went undetected" >&2
+    exit 1
+  fi
+  python3 - "$run/negative/route_check.json" <<'PY'
+import json, sys
+with open(sys.argv[1]) as f:
+    split = json.load(f)["split"]
+if split < 1:
+    sys.exit("Missing negative-control evidence")
+print("Disconnected nets detected in negative control:", split)
+PY
   for stage in drc lvs; do
     if ! grep -q "^export KLAYOUT_${stage^^}_FILE" "$FLOW_HOME/platforms/$p/config.mk"; then
       echo "$p $stage: no configured deck"
